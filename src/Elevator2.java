@@ -1,3 +1,4 @@
+import components.map.Map;
 import components.map.Map1L;
 import components.sequence.Sequence;
 import components.sequence.Sequence1L;
@@ -64,14 +65,15 @@ public class Elevator2 extends ElevatorSecondary {
     private int floorsTravelled;
 
     /**
-     * Pairs of floors and the floorsTravelled at the time of un-pressing.
+     * Stores active commands (buttons or requests) paired with the time in
+     * which the command was placed.
      */
-    private Sequence<Integer> buttonResponses;
+    private Map1L<String, Integer> activeCommands;
 
     /**
-     * Pairs of floors and the floorsTravelled at the time of un-requesting.
+     * The response times for each satisfied command (button or request).
      */
-    private Sequence<Integer> requestResponses;
+    private Sequence1L<Integer> responseTimes;
 
     /**
      * Creator of initial representation.
@@ -83,8 +85,8 @@ public class Elevator2 extends ElevatorSecondary {
         this.requests = new Map1L<Integer, Set<Direction>>();
         this.topFloor = 10;
         this.floorsTravelled = 0;
-        this.buttonResponses = new Sequence1L();
-        this.requestResponses = new Sequence1L();
+        this.activeCommands = new Map1L<String, Integer>();
+        this.responseTimes = new Sequence1L<Integer>();
     }
 
     /**
@@ -139,8 +141,8 @@ public class Elevator2 extends ElevatorSecondary {
         this.requests = localE.requests;
         this.topFloor = localE.topFloor;
         this.floorsTravelled = localE.floorsTravelled;
-        this.buttonResponses = localE.buttonResponses;
-        this.requestResponses = localE.requestResponses;
+        this.activeCommands = localE.activeCommands;
+        this.responseTimes = localE.responseTimes;
 
         localE.createNewRep(); //clear localE
     }
@@ -212,6 +214,9 @@ public class Elevator2 extends ElevatorSecondary {
         assert floor <= this.topFloor : "Floor cannot be greater than topFloor";
 
         this.buttonsPressed.add(floor);
+
+        String floorID = Integer.toString(floor);
+        this.activeCommands.add(floorID, this.floorsTravelled);
     }
 
     /**
@@ -228,7 +233,21 @@ public class Elevator2 extends ElevatorSecondary {
         assert this.buttonsPressed
                 .contains(floor) : "Floor is not already pressed";
 
-        this.buttonsPressed.remove(floor);
+        this.buttonsPressed.remove(floor); //remove floor from buttonsPressed
+
+        String floorID = Integer.toString(floor);
+
+        //start is the previously stored value of floorsTravelled when the button
+        //was pressed
+        //finish is the current value of floorsTravelled
+        int start = this.activeCommands.value(floorID);
+        int finish = this.floorsTravelled;
+        int difference = finish - start;
+
+        //add the net floorsTravelled to the end of responseTimes, and remove
+        //the button from activeCommands
+        this.responseTimes.add(this.responseTimes.length(), difference);
+        this.activeCommands.remove(floorID);
     }
 
     /**
@@ -271,6 +290,10 @@ public class Elevator2 extends ElevatorSecondary {
             temp.add(d);
             this.requests.add(floor, temp);
         }
+
+        //Add the floor and the current value of floorsTravelled to activeCommands
+        String floorID = Integer.toString(floor) + d;
+        this.activeCommands.add(floorID, this.floorsTravelled);
     }
 
     /**
@@ -302,6 +325,20 @@ public class Elevator2 extends ElevatorSecondary {
         if (this.requests.value(floor).size() == 0) {
             this.requests.remove(floor);
         }
+
+        String floorID = Integer.toString(floor) + d;
+
+        //start is the previously stored value of floorsTravelled when the button
+        //was pressed
+        //finish is the current value of floorsTravelled
+        int start = this.activeCommands.value(floorID);
+        int finish = this.floorsTravelled;
+        int difference = finish - start;
+
+        //add the net floorsTravelled to the end of responseTimes, and remove
+        //the button from activeCommands
+        this.responseTimes.add(this.responseTimes.length(), difference);
+        this.activeCommands.remove(floorID);
     }
 
     /**
@@ -338,58 +375,32 @@ public class Elevator2 extends ElevatorSecondary {
      * Adds x to floorsTravelled.
      *
      * @updates this
+     * @requires x >= 0
      * @ensures floorsTravlled = #floorsTravlled + x
      */
     @Override
     public void addFloorsTravelled(int x) {
+        assert x >= 0 : "ERROR: x must be at least 0";
         this.floorsTravelled += x;
     }
 
     /**
-     * Returns the response times for buttons pressed in the elevator.
+     * Returns the active commands of the elevator.
      *
-     * @return buttonResponses
+     * @return activeCommands
      */
     @Override
-    public Sequence<Integer> getButtonResponses() {
-        return this.buttonResponses;
+    public Map<String, Integer> getActiveCommands() {
+        return this.activeCommands;
     }
 
     /**
-     * Adds floor and the current value of floorsTravelled to the end of
-     * buttonResponses
+     * Returns the response times of the elevator.
      *
-     * @param floor
-     *            the floor to add to buttonResponses
+     * @return responseTimes
      */
     @Override
-    public void addToButtonResponses(int floor) {
-        this.buttonResponses.add(this.buttonResponses.length(), floor);
-        this.buttonResponses.add(this.buttonResponses.length(),
-                this.floorsTravelled);
-    }
-
-    /**
-     * Returns the response times for request made in the elevator.
-     *
-     * @return requestResponses
-     */
-    @Override
-    public Sequence<Integer> getRequestResponses() {
-        return this.requestResponses;
-    }
-
-    /**
-     * Adds floor and the current value of floorsTravelled to the end of
-     * requestResponses
-     *
-     * @param floor
-     *            the floor to add to requestResponses
-     */
-    @Override
-    public void addToRequestResponses(int floor) {
-        this.requestResponses.add(this.requestResponses.length(), floor);
-        this.requestResponses.add(this.requestResponses.length(),
-                this.floorsTravelled);
+    public Sequence<Integer> getResponseTimes() {
+        return this.responseTimes;
     }
 }

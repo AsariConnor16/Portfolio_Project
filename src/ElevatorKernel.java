@@ -16,8 +16,8 @@ import components.standard.Standard;
  *   requests: map of integer and set of Direction
  *   topFloor: integer
  *   floorsTravelled : integer
- *   buttonResponses : Sequence of integer
- *   requestResponses : Sequence of integer
+ *   activeCommands : map of String and integer
+ *   responseTimes : sequence of integer
  * }
  * @init {@code
  *   currentFloor = 1
@@ -26,8 +26,8 @@ import components.standard.Standard;
  *   requests = empty_map
  *   topFloor = 10
  *   floorsTravelled = 0
- *   buttonResponses = <>
- *   requestResponses = <>
+ *   activeCommands = empty_map
+ *   responseTimes = empty_sequence
  * }
  *
  * @author Connor Asari
@@ -165,7 +165,7 @@ public interface ElevatorKernel extends Standard<Elevator> {
 
     /**
      * Adds x to floorsTravelled.
-     * 
+     *
      * @param x
      *            the value to add to floorsTravelled
      * @updates this
@@ -174,34 +174,16 @@ public interface ElevatorKernel extends Standard<Elevator> {
     void addFloorsTravelled(int x);
 
     /**
-     * Returns the response times for buttons pressed in the elevator.
+     * Returns the active commands of the elevator.
      *
-     * @return buttonResponses
+     * @return activeCommands
      */
-    Sequence<Integer> getButtonResponses();
+    Map<String, Integer> getActiveCommands();
 
     /**
-     * Adds floor and the current value of floorsTravelled to the end of
-     * buttonResponses
+     * Returns the response times of the elevator.
      *
-     * @param floor
-     *            the floor to add to buttonResponses
+     * @return responseTimes
      */
-    void addToButtonResponses(int floor);
-
-    /**
-     * Returns the response times for request made in the elevator.
-     *
-     * @return requestResponses
-     */
-    Sequence<Integer> getRequestResponses();
-
-    /**
-     * Adds floor and the current value of floorsTravelled to the end of
-     * requestResponses
-     *
-     * @param floor
-     *            the floor to add to requestResponses
-     */
-    void addToRequestResponses(int floor);
+    Sequence<Integer> getResponseTimes();
 }

@@ -12,10 +12,10 @@ public abstract class ElevatorSecondary implements Elevator {
      *
      * @return the next floor to which to travel
      * @ensures IF buttonsPressed is not empty OR requests is not empty,
-     *          findNextFloor = the farthest floor from current in the direction
+     *          findNextFloor = the closest floor from current in the direction
      *          the elevator is currently travelling that exists in
      *          buttonsPressed or requests. If no such value exists,
-     *          findNextFloor = the farthest floor from current in the opposite
+     *          findNextFloor = the closest floor from current in the opposite
      *          direction the elevator is currently travelling. ELSE
      *          findNextFloor = currentFloor
      */
@@ -36,23 +36,30 @@ public abstract class ElevatorSecondary implements Elevator {
                 int maxButton = this.getTopFloor() + 1;
                 int maxRequest = this.getTopFloor() + 1;
 
-                //if there are buttons pressed, find the max button pressed
+                //if there are buttons pressed
+                //find the lowest floor above current that has its button pressed
                 if (buttons.size() > 0) {
                     maxButton = this.findNextButtonUp(buttons);
                 }
 
-                //if there are requests made, find the max floor that is being requested
+                //if there are requests made
+                //find the lowest floor above current that is being requested
                 if (requests.size() > 0) {
                     maxRequest = this.findNextRequestUp(requests);
                 }
 
-                //set result as the higher of the 2 values
-                result = Math.min(maxButton, maxRequest);
+                //if both buttons are greater than current
+                if (maxButton > result && maxRequest > result) {
+                    //set result as the minimum
+                    result = Math.min(maxButton, maxRequest);
+                } else {
+                    //otherwise, set result as the maximum
+                    result = Math.max(maxButton, maxRequest);
+                }
 
                 //if result is a lower floor than current, then the elevator must
                 //travel down. Recursive call with Direction=DOWN
-                if (result < this.getCurrentFloor()
-                        || result == this.getTopFloor() + 1) {
+                if (result == this.getTopFloor() + 1) {
                     this.setDirection(Direction.DOWN); //reverse the elevator's direction
                     result = this.findNextFloor();
                 }
@@ -60,21 +67,29 @@ public abstract class ElevatorSecondary implements Elevator {
                 int minButton = -1; //find the min button pressed
                 int minRequest = -1; //find the min floor requested
 
-                //if there are buttons pressed, find the mininimum
+                //if there are buttons pressed
+                //find the highest floor below current that has its button pressed
                 if (buttons.size() > 0) {
                     minButton = this.findNextButtonDown(buttons);
                 }
                 //if there are any active requests, find the minimum floor requested
+                //find the highest floor below current that has a request
                 if (requests.size() > 0) {
                     minRequest = this.findNextRequestDown(requests);
                 }
 
-                //set result as the lower of the 2 values
-                result = Math.max(minButton, minRequest);
+                //if both buttons are greater than current
+                if (minButton < result && minRequest < result) {
+                    //set result as the minimum
+                    result = Math.max(minButton, minRequest);
+                } else {
+                    //otherwise, set result as the maximum
+                    result = Math.min(minButton, minRequest);
+                }
 
                 //if result is a higher floor than current, then the elevator must
                 //travel up. Recursive call with Direction=UP
-                if (result > this.getCurrentFloor() || result == -1) {
+                if (result == -1) {
                     this.setDirection(Direction.UP); //reverse the elevator's direction
                     result = this.findNextFloor();
                 }
@@ -104,13 +119,14 @@ public abstract class ElevatorSecondary implements Elevator {
         Set<Integer> buttons = this.getButtonsPressed();
         Map<Integer, Set<Direction>> requests = this.getRequests();
         Direction d = this.getDirection();
+        int topFloor = this.getTopFloor();
 
         //if there are any buttons pressed or active requests
         if (buttons.size() > 0 || requests.size() > 0) {
             //if the elevator is currently travelling up,
             if (d == Direction.UP) {
-                int maxButton = 1; //find the max button pressed (inside the elevator)
-                int maxRequest = 1; //and the max floor requested (outside the elevator)
+                int maxButton = topFloor + 1;
+                int maxRequest = topFloor + 1;
 
                 //if there are buttons pressed, find the max button pressed
                 if (buttons.size() > 0) {
@@ -127,13 +143,13 @@ public abstract class ElevatorSecondary implements Elevator {
 
                 //if result is a lower floor than current, then the elevator must
                 //travel down. Recursive call with Direction=DOWN
-                if (result == this.getTopFloor() + 1) {
+                if (result == topFloor + 1) {
                     this.setDirection(Direction.DOWN); //reverse the elevator's direction
                     result = this.findNextFloor();
                 }
             } else {
-                int minButton = this.getTopFloor(); //find the min button pressed
-                int minRequest = this.getTopFloor(); //find the min floor requested
+                int minButton = 0; //find the min button pressed
+                int minRequest = 0; //find the min floor requested
 
                 //if there are buttons pressed, find the mininimum
                 if (buttons.size() > 0) {
@@ -177,21 +193,26 @@ public abstract class ElevatorSecondary implements Elevator {
         assert target <= this
                 .getTopFloor() : "Floor cannot be greater than topFloor";
 
-        //get currentFloor, buttons, and requests
-        int current = this.getCurrentFloor();
-        Set<Integer> buttons = this.getButtonsPressed();
-        Map<Integer, Set<Direction>> requests = this.getRequests();
+        //get currentFloor
+        int originalFloor = this.getCurrentFloor();
 
+        //set current floor as target floor and adjust floorsTravelled accordingly
         this.setCurrentFloor(target);
-        this.addFloorsTravelled(target - current);
+        this.addFloorsTravelled(Math.abs(target - originalFloor));
 
         //if we need to travel up to get to target,
-        if (current < target) {
+        if (originalFloor < target) {
             this.setDirection(Direction.UP);
             this.stop(Direction.UP);
+            //if (this.findNextFloor() == target) {
+            //this.stop(Direction.DOWN);
+            //}
         } else {
             this.setDirection(Direction.DOWN);
             this.stop(Direction.DOWN);
+            //if (this.findNextFloor() == target) {
+            //this.stop(Direction.UP);
+            //}
         }
     }
 
@@ -218,17 +239,11 @@ public abstract class ElevatorSecondary implements Elevator {
         //if buttons contains floor, remove it
         if (buttons.contains(floor)) {
             this.unpressButton(floor);
-
-            //add floor and its response time to responseTimes
-            this.addToButtonResponses(floor);
         }
         //if requests contains floor and its Set<Direction> contains d,
         if (requests.hasKey(floor) && requests.value(floor).contains(d)) {
             //remove d from the Set<Direction>
             this.unmakeRequest(floor, d);
-
-            //add floor and its response time to responseTimes
-            this.addToRequestResponses(floor);
         }
     }
 
@@ -284,13 +299,24 @@ public abstract class ElevatorSecondary implements Elevator {
     private int findNextRequestUp(Map<Integer, Set<Direction>> m) {
         assert m.size() > 0 : "ERROR: requests cannot be empty";
 
-        //{3, DOWN}, {5, UP}
+        int result = this.getCurrentFloor() + 1;
 
-        int result = this.getCurrentFloor();
+        //while m doesn't have result OR m has result but not in the direction UP
         while ((!m.hasKey(result) && result < this.getTopFloor() + 1)
                 || (m.hasKey(result)
                         && !m.value(result).contains(Direction.UP))) {
             result++;
+        }
+
+        //if no floors were found in the previous loop
+        if (result == this.getTopFloor() + 1) {
+            //and check if m has result (in either direction)
+            while (!m.hasKey(result) && result > -1) {
+                result--;
+            }
+            if (result == -1) {
+                result = this.getTopFloor() + 1;
+            }
         }
         return result;
     }
@@ -307,12 +333,23 @@ public abstract class ElevatorSecondary implements Elevator {
     private int findNextRequestDown(Map<Integer, Set<Direction>> m) {
         assert m.size() > 0 : "ERROR: requests cannot be empty";
 
-        //{3, DOWN}, {5, UP}
+        int result = this.getCurrentFloor() - 1;
 
-        int result = this.getCurrentFloor();
+        //while m doesn't have result OR m has result but not in the direction DOWN
         while ((!m.hasKey(result) && result > -1) || (m.hasKey(result)
                 && !m.value(result).contains(Direction.DOWN))) {
             result--;
+        }
+
+        //if no floors were found in the previous loop
+        if (result == -1) {
+            //and check if m has result (in either direction)
+            while (!m.hasKey(result) && result > -1) {
+                result++;
+            }
+            if (result == this.getTopFloor() + 1) {
+                result = -1;
+            }
         }
         return result;
     }
@@ -338,10 +375,10 @@ public abstract class ElevatorSecondary implements Elevator {
                             && (this.getTopFloor() == other.getTopFloor())
                             && (this.getFloorsTravelled() == other
                                     .getFloorsTravelled())
-                            && (this.getButtonResponses()
-                                    .equals(other.getButtonResponses()))
-                            && (this.getRequestResponses()
-                                    .equals(other.getRequestResponses())));
+                            && this.getActiveCommands()
+                                    .equals(other.getActiveCommands())
+                            && this.getResponseTimes()
+                                    .equals(other.getResponseTimes()));
         }
 
         return result;
@@ -362,9 +399,9 @@ public abstract class ElevatorSecondary implements Elevator {
         sb.append("\n");
         sb.append("Floors Travelled: ").append(this.getFloorsTravelled());
         sb.append("\n");
-        sb.append("Response Times: ").append(this.getButtonResponses());
+        sb.append("Active Commands: ").append(this.getActiveCommands());
         sb.append("\n");
-        sb.append("Response Times: ").append(this.getRequestResponses());
+        sb.append("Response Times: ").append(this.getResponseTimes());
         return sb.toString();
     }
 }

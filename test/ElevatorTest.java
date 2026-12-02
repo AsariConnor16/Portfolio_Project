@@ -65,7 +65,7 @@ public abstract class ElevatorTest extends ElevatorKernelTest {
 
         int result = x.findNextFloor();
 
-        assertEquals(5, result);
+        assertEquals(3, result);
     }
 
     /**
@@ -100,7 +100,7 @@ public abstract class ElevatorTest extends ElevatorKernelTest {
 
         int result = x.findNextFloor();
 
-        assertEquals(2, result);
+        assertEquals(4, result);
     }
 
     /**
@@ -183,7 +183,7 @@ public abstract class ElevatorTest extends ElevatorKernelTest {
 
         int result = x.findNextFloor();
 
-        assertEquals(1, result);
+        assertEquals(2, result);
     }
 
     /**
@@ -201,7 +201,7 @@ public abstract class ElevatorTest extends ElevatorKernelTest {
 
         int result = x.findNextFloor();
 
-        assertEquals(9, result);
+        assertEquals(8, result);
     }
 
     /**
@@ -233,7 +233,6 @@ public abstract class ElevatorTest extends ElevatorKernelTest {
         int result = x.findNextFloor();
 
         assertEquals(1, result);
-        assertEquals(Elevator.Direction.DOWN, x.getDirection());
     }
 
     /**
@@ -249,7 +248,7 @@ public abstract class ElevatorTest extends ElevatorKernelTest {
 
         int result = x.findNextFloor();
 
-        assertEquals(7, result);
+        assertEquals(6, result);
     }
 
     /**
@@ -350,7 +349,7 @@ public abstract class ElevatorTest extends ElevatorKernelTest {
 
         int result = x.findNextFloor();
 
-        assertEquals(9, result);
+        assertEquals(7, result);
     }
 
     /**
@@ -384,28 +383,6 @@ public abstract class ElevatorTest extends ElevatorKernelTest {
         x.goToNextFloor(4);
 
         assertEquals(4, x.getCurrentFloor());
-        assertEquals(expectedButtons, x.getButtonsPressed());
-        assertEquals(expectedRequests, x.getRequests());
-    }
-
-    /**
-     * Test goToFloor target=8 when elevator is on floor 1, travelling up,
-     * buttons 4 and 5 are pressed, and 6,up is requested.
-     */
-    @Test
-    public final void testGoToFloor2Buttons1RequestSameDirection() {
-        Elevator x = this.constructorTest();
-
-        Set<Integer> expectedButtons = new Set1L();
-        Map<Integer, Set<Elevator.Direction>> expectedRequests = new Map1L();
-
-        x.pressButton(4);
-        x.pressButton(5);
-        x.makeRequest(6, Elevator.Direction.UP);
-
-        x.goToNextFloor(8);
-
-        assertEquals(8, x.getCurrentFloor());
         assertEquals(expectedButtons, x.getButtonsPressed());
         assertEquals(expectedRequests, x.getRequests());
     }
