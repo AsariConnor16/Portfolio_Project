@@ -8,6 +8,9 @@ the following form: YYYY.0M.0D.
 
 ## [2026.12.02]
  - Fixed bugs in findNextFloor, findNextRequestUp, findNextRequestDown
+ - Changed findNextFloorArcher implementation to match that of findNextFloor
+  (other than the obvious difference)
+ - Edited diagnostics file to improve readability for the user
 
 ## [2026.11.26]
 

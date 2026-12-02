@@ -49,7 +49,7 @@ public abstract class ElevatorSecondary implements Elevator {
                 }
 
                 //if both buttons are greater than current
-                if (maxButton > result && maxRequest > result) {
+                if (maxButton >= result && maxRequest >= result) {
                     //set result as the minimum
                     result = Math.min(maxButton, maxRequest);
                 } else {
@@ -79,7 +79,7 @@ public abstract class ElevatorSecondary implements Elevator {
                 }
 
                 //if both buttons are greater than current
-                if (minButton < result && minRequest < result) {
+                if (minButton <= result && minRequest <= result) {
                     //set result as the minimum
                     result = Math.max(minButton, minRequest);
                 } else {
@@ -112,7 +112,8 @@ public abstract class ElevatorSecondary implements Elevator {
      */
     @Override
     public int findNextFloorArcher() {
-        //assume the elevator should go to floor 1
+        //assume the elevator should go to floor 1 (this is the key difference between
+        //this implementation and findNextFloor)
         int result = 1;
 
         //get buttons pressed, requests, and direction
@@ -138,8 +139,14 @@ public abstract class ElevatorSecondary implements Elevator {
                     maxRequest = this.findNextRequestUp(requests);
                 }
 
-                //set result as the higher of the 2 values
-                result = Math.min(maxButton, maxRequest);
+                //if both buttons are greater than current
+                if (maxButton >= result && maxRequest >= result) {
+                    //set result as the minimum
+                    result = Math.min(maxButton, maxRequest);
+                } else {
+                    //otherwise, set result as the maximum
+                    result = Math.max(maxButton, maxRequest);
+                }
 
                 //if result is a lower floor than current, then the elevator must
                 //travel down. Recursive call with Direction=DOWN
@@ -160,8 +167,14 @@ public abstract class ElevatorSecondary implements Elevator {
                     minRequest = this.findNextRequestDown(requests);
                 }
 
-                //set result as the lower of the 2 values
-                result = Math.max(minButton, minRequest);
+                //if both buttons are greater than current
+                if (minButton <= result && minRequest <= result) {
+                    //set result as the minimum
+                    result = Math.max(minButton, minRequest);
+                } else {
+                    //otherwise, set result as the maximum
+                    result = Math.min(minButton, minRequest);
+                }
 
                 //if result is a higher flor than current, then the elevator must
                 //travel up. Recursive call with Direction=UP
@@ -204,15 +217,9 @@ public abstract class ElevatorSecondary implements Elevator {
         if (originalFloor < target) {
             this.setDirection(Direction.UP);
             this.stop(Direction.UP);
-            //if (this.findNextFloor() == target) {
-            //this.stop(Direction.DOWN);
-            //}
         } else {
             this.setDirection(Direction.DOWN);
             this.stop(Direction.DOWN);
-            //if (this.findNextFloor() == target) {
-            //this.stop(Direction.UP);
-            //}
         }
     }
 
@@ -323,12 +330,12 @@ public abstract class ElevatorSecondary implements Elevator {
 
     /**
      * Finds and returns the closest key in a Map below the value of
-     * {@code currentFloor} and above 1. If no such values exists, returns -1.
+     * {@code currentFloor} and below 1. If no such values exists, returns -1.
      *
      * @param m
      *            the map of which to search
      * @requires map /= empty_map
-     * @return the closest key value above currentFloor in the map
+     * @return the closest key value below currentFloor in the map
      */
     private int findNextRequestDown(Map<Integer, Set<Direction>> m) {
         assert m.size() > 0 : "ERROR: requests cannot be empty";
@@ -344,7 +351,7 @@ public abstract class ElevatorSecondary implements Elevator {
         //if no floors were found in the previous loop
         if (result == -1) {
             //and check if m has result (in either direction)
-            while (!m.hasKey(result) && result > -1) {
+            while (!m.hasKey(result) && result < this.getTopFloor() + 1) {
                 result++;
             }
             if (result == this.getTopFloor() + 1) {

@@ -12,6 +12,10 @@ public class Diagnostics {
 
         modelBehavior(e1, e2);
 
+        out.println("\n---RESPONSE TIMES---");
+        out.println("e1: " + e1.getResponseTimes());
+        out.println("e2: " + e2.getResponseTimes());
+
         out.close();
     }
 
@@ -70,11 +74,12 @@ public class Diagnostics {
             }
 
             //print the active buttons pressed and requests stored in the elevator
-            out.println(
-                    "Got it! Here are the active buttons pressed and requests for each elevator");
+            out.println("Here are the active buttons and requests");
+            out.println("--e1--");
             out.println("e1 Active buttons: " + e1.getButtonsPressed());
-            out.println("e2 Active buttons: " + e2.getButtonsPressed());
             out.println("e1 Active Requests: " + e1.getRequests());
+            out.println("--e2--");
+            out.println("e2 Active buttons: " + e2.getButtonsPressed());
             out.println("e2 Active Requests: " + e2.getRequests());
 
             out.println("\nModeling elevator behavior . . .");
@@ -91,17 +96,17 @@ public class Diagnostics {
             //print the new active buttons pressed and requests again
             //(they will have changed)
             e1.goToNextFloor(e1nextFloor);
-            e2.goToNextFloor(e2nextFloor);
             out.println("e1 will travel " + e1.getDirection() + " to floor "
                     + e1nextFloor);
-            out.println("e2 will travel " + e2.getDirection() + " to floor "
-                    + e2nextFloor);
-
             out.println("e1 is now at floor " + e1.getCurrentFloor());
-            out.println("e2 is now at floor " + e2.getCurrentFloor());
             out.println("e1 Active buttons: " + e1.getButtonsPressed());
-            out.println("e2 Active buttons: " + e2.getButtonsPressed());
             out.println("e1 Active requests: " + e1.getRequests());
+
+            e2.goToNextFloor(e2nextFloor);
+            out.println("\ne2 will travel " + e2.getDirection() + " to floor "
+                    + e2nextFloor);
+            out.println("e2 is now at floor " + e2.getCurrentFloor());
+            out.println("e2 Active buttons: " + e2.getButtonsPressed());
             out.println("e2 Active requests: " + e2.getRequests());
 
             //ask if the user would like to continue modeling the elevator
@@ -109,11 +114,6 @@ public class Diagnostics {
                     "Would you like to continue modeling the elevator? [yes/no]");
             input = in.nextLine();
         }
-
-        out.println("\n---RESPONSE TIMES---");
-        out.println("e1: " + e1.getResponseTimes());
-        out.println("e2: " + e2.getResponseTimes());
-
         out.close();
         in.close();
     }

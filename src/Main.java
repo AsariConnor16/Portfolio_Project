@@ -3,6 +3,10 @@ import components.simplereader.SimpleReader1L;
 import components.simplewriter.SimpleWriter;
 import components.simplewriter.SimpleWriter1L;
 
+/**
+ *
+ * Models the behavior of an elevator.
+ */
 public class Main {
     /**
      * This main method allows a user to interactively model the behavior of the
