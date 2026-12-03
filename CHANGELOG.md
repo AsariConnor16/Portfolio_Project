@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Calendar Versioning](https://calver.org/) of
 the following form: YYYY.0M.0D.
 
+## [2025.12.03]
+
+- Simplified findNextFloorArcher so it simply calls findNextFloor if there are
+ any active buttons or requests
+- Removed recursive call from findNextFloor (it's dead code and will never execute)
+- Edited Diagnostics.java to report summary statistics on the elevator's effiency
+
 ## [2026.12.02]
  - Fixed bugs in findNextFloor, findNextRequestUp, findNextRequestDown
  - Changed findNextFloorArcher implementation to match that of findNextFloor

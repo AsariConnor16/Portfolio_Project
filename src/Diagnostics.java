@@ -1,3 +1,5 @@
+import components.sequence.Sequence;
+import components.sequence.Sequence1L;
 import components.simplereader.SimpleReader;
 import components.simplereader.SimpleReader1L;
 import components.simplewriter.SimpleWriter;
@@ -7,23 +9,45 @@ public class Diagnostics {
     public static void main(String[] args) {
         SimpleWriter out = new SimpleWriter1L();
 
-        Elevator e1 = new Elevator2();
-        Elevator e2 = new Elevator2();
+        Sequence<Elevator> elevators = modelBehavior();
+        Elevator e1 = elevators.remove(0);
+        Elevator e2 = elevators.remove(0);
 
-        modelBehavior(e1, e2);
+        Sequence<Integer> e1RT = e1.getResponseTimes();
+        Sequence<Integer> e2RT = e2.getResponseTimes();
 
-        out.println("\n---RESPONSE TIMES---");
-        out.println("e1: " + e1.getResponseTimes());
-        out.println("e2: " + e2.getResponseTimes());
+        out.println("---Response Time Diagnostics---");
+        out.println("      Avg        Variance");
+        out.println("e1:   " + findAverage(e1RT) + "          "
+                + findVariance(e1RT));
+        out.println("e2:   " + findAverage(e2RT) + "          "
+                + findVariance(e2RT));
+
+        out.println("---Floors Travelled Diagnostics---");
+        out.println("     Total Floors Travelled");
+        out.println("e1:           " + e1.getFloorsTravelled());
+        out.println("e2:           " + e2.getFloorsTravelled());
 
         out.close();
     }
 
-    public static void modelBehavior(Elevator e1, Elevator e2) {
+    /**
+     * Simulataneously models the behavior of elevators {@code e1} and
+     * {@code e2} (one using original implementation and the other using Archer
+     * implemention). Allows the user to interactively model behavior by
+     * choosing which buttons to press and requests to make.
+     *
+     * @returns e1 and e2 contained in a Sequence<Elevator>
+     */
+    public static Sequence<Elevator> modelBehavior() {
         SimpleReader in = new SimpleReader1L(); //initialize input and output streams
         SimpleWriter out = new SimpleWriter1L();
 
-        out.println("Let's model an elevator!");
+        out.println("\nLet's simultaneously model 2 elevators!");
+        out.println("How many floors would you like the elevators to have?");
+        int top = Integer.parseInt(in.nextLine());
+        Elevator e1 = new Elevator2(top);
+        Elevator e2 = new Elevator2(top);
 
         String input = "";
         //loop until the user indicates that they want to stop
@@ -116,5 +140,45 @@ public class Diagnostics {
         }
         out.close();
         in.close();
+
+        //return both elevators in a Sequence
+        Sequence<Elevator> returnMe = new Sequence1L<Elevator>();
+        returnMe.add(0, e1);
+        returnMe.add(1, e2);
+        return returnMe;
+    }
+
+    /**
+     * Computes the average of a Sequence of Integer.
+     *
+     * @param seq
+     *            the sequence of which to compute the average
+     * @return the average of the sequence
+     */
+    private static double findAverage(Sequence<Integer> seq) {
+        double average = 0;
+        for (Integer next : seq) {
+            average += next;
+        }
+        average /= (double) seq.length();
+        return average;
+    }
+
+    /**
+     * Computes the variance of a Sequence of Integer.
+     *
+     * @param seq
+     *            the sequence of which to compute the variance
+     * @return the variance of the sequence
+     */
+    private static double findVariance(Sequence<Integer> seq) {
+        double var = 0;
+        double average = findAverage(seq);
+
+        for (Integer next : seq) {
+            var += Math.pow(average - next, 2);
+        }
+        var /= (double) seq.length();
+        return var;
     }
 }
