@@ -11,97 +11,32 @@ public abstract class ElevatorSecondary implements Elevator {
      * Finds the next floor to which the elevator should travel next.
      *
      * @return the next floor to which to travel
-     * @ensures IF buttonsPressed is not empty OR requests is not empty,
-     *          findNextFloor = the closest floor from current in the direction
-     *          the elevator is currently travelling that exists in
-     *          buttonsPressed or requests. If no such value exists,
-     *          findNextFloor = the closest floor from current in the opposite
-     *          direction the elevator is currently travelling. ELSE
+     * @ensures IF activeCommands is not empty, findNextFloor = the closest
+     *          floor from current in the direction the elevator is currently
+     *          travelling that exists in activeCommands. If no such value
+     *          exists, findNextFloor = the closest floor from current in the
+     *          opposite direction the elevator is currently travelling. ELSE
      *          findNextFloor = currentFloor
      */
     @Override
     public int findNextFloor() {
         //assume the elevator doesn't need to go anywhere
-        int current = this.getCurrentFloor();
+        int current = this.getCurrentFloor(); //current=3
         int result = current;
 
-        //get buttons pressed, requests, and direction
-        Set<Integer> buttons = this.getButtonsPressed();
-        Map<Integer, Set<Direction>> requests = this.getRequests();
+        //get activeCommands and directon
+        Map<String, Integer> activeCommands = this.getActiveCommands();
         Direction d = this.getDirection();
-        int top = this.getTopFloor();
 
-        //if there are any buttons pressed or active requests
-        if (buttons.size() > 0 || requests.size() > 0) {
+        //if there are any active commands
+        if (activeCommands.size() > 0) {
             //if the elevator is currently travelling up,
             if (d == Direction.UP) {
-                int maxButton = top + 1;
-                int maxRequest = top + 1;
-
-                //if there are buttons pressed
-                //find the lowest floor above current that has its button pressed
-                if (buttons.size() > 0) {
-                    maxButton = this.findNextButtonUp(buttons);
-                }
-
-                //if there are requests made
-                //find the lowest floor above current that is being requested
-                if (requests.size() > 0) {
-                    maxRequest = this.findNextRequestUp(requests);
-                }
-
-                //Case 1: one is (current, top] and the other is top+1
-                //Response: find minimum
-
-                //Case 2: both are (current, top]
-                //Response: find minimum
-
-                //Case 3: both are [1, current)
-                //Response: find maximum
-
-                //Case 4: one is [1,current) and the other is top+1
-                //Response: find minimum
-
-                //Case 5: one is [1,current) and the other is (current, topFloor]
-                //Response: find maximum
-
-                //Case 6: one is current and the other is (current, topFloor}
-                //Response: find maximum
-
-                //Case 7: one is current and the other is [1, current)
-                //Response: find maximum
-
-                int lower = Math.min(maxButton, maxRequest);
-                int higher = Math.max(maxButton, maxRequest);
-
-                if (lower > current || higher == top + 1) {
-                    result = lower;
-                } else {
-                    result = higher;
-                }
+                //find the next command above current floor in direction UP
+                result = this.findNextCommandUp(activeCommands);
             } else {
-                int minButton = -1; //find the min button pressed
-                int minRequest = -1; //find the min floor requested
-
-                //if there are buttons pressed
-                //find the highest floor below current that has its button pressed
-                if (buttons.size() > 0) {
-                    minButton = this.findNextButtonDown(buttons);
-                }
-                //if there are any active requests, find the minimum floor requested
-                //find the highest floor below current that has a request
-                if (requests.size() > 0) {
-                    minRequest = this.findNextRequestDown(requests);
-                }
-
-                int lower = Math.min(minButton, minRequest);
-                int higher = Math.max(minButton, minRequest);
-
-                if (higher < current || lower == -1) {
-                    result = higher;
-                } else {
-                    result = lower;
-                }
+                //otherwise, find the next command below curent in direction DOWN
+                result = this.findNextCommandDown(activeCommands);
             }
         }
         return result;
@@ -112,9 +47,8 @@ public abstract class ElevatorSecondary implements Elevator {
      * Archer implementation.
      *
      * @return the next floor to which to travel
-     * @ensures IF buttonsPressed is not empty OR requests is not empty,
-     *          findNextFloorArcher = findNextFloor. ELSE findNextFloorArcher =
-     *          1
+     * @ensures IF activeCommands is not empty, findNextFloorArcher =
+     *          findNextFloor. ELSE findNextFloorArcher = 1
      */
     @Override
     public int findNextFloorArcher() {
@@ -122,12 +56,11 @@ public abstract class ElevatorSecondary implements Elevator {
         //this implementation and findNextFloor)
         int result = 1;
 
-        //get buttons pressed, requests
-        Set<Integer> buttons = this.getButtonsPressed();
-        Map<Integer, Set<Direction>> requests = this.getRequests();
+        //get activeCommands
+        Map<String, Integer> activeCommands = this.getActiveCommands();
 
-        //if there are any buttons pressed or active requests
-        if (buttons.size() > 0 || requests.size() > 0) {
+        //if there are any active commands
+        if (activeCommands.size() > 0) {
             //simply call findNextFloor
             result = this.findNextFloor();
         }
@@ -152,7 +85,7 @@ public abstract class ElevatorSecondary implements Elevator {
         assert target <= this
                 .getTopFloor() : "Floor cannot be greater than topFloor";
 
-        //get currentFloor
+        //get the original floor
         int originalFloor = this.getCurrentFloor();
 
         //set current floor as target floor and adjust floorsTravelled accordingly
@@ -161,10 +94,12 @@ public abstract class ElevatorSecondary implements Elevator {
 
         //if we need to travel up to get to target,
         if (originalFloor < target) {
+            //set direction as up and stop at target floor with direction UP
             this.setDirection(Direction.UP);
             this.stop(Direction.UP);
         } else if (originalFloor > target) {
             //else if we need to travel down to get to target,
+            //set direction as down and stop at target floor with direction DOWN
             this.setDirection(Direction.DOWN);
             this.stop(Direction.DOWN);
         } else {
@@ -172,6 +107,7 @@ public abstract class ElevatorSecondary implements Elevator {
             this.stop(this.getDirection());
         }
 
+        //if the next floor is also target, make a stop in both directions
         if (this.findNextFloor() == target) {
             this.stop(Direction.UP);
             this.stop(Direction.DOWN);
@@ -210,112 +146,111 @@ public abstract class ElevatorSecondary implements Elevator {
     }
 
     /**
-     * Finds and returns the closest value in a Set above the value of
-     * {@code currentFloor} and below the value of {@code topFloor}. If no such
-     * values exists, returns {@code topFloor} + 1.
+     * Finds the next command in the direction UP.
      *
-     * @param s
-     *            the set of which to search
-     * @requires s /= empty_set
-     * @return the closest value above currentFloor in the set
+     * @param c
+     *            the activeCommands for the elevator
+     * @return the next command in the direction UP.
+     * @ensures findNextCommandUp = the closest button or UP request above
+     *          current floor. If none was found, findNextCommandUp = the
+     *          closest DOWN request above current. If still none was found,
+     *          findNextCommandUp = findNextCommandDown
      */
-    private int findNextButtonUp(Set<Integer> s) {
-        assert s.size() > 0 : "ERROR: buttonsPressed cannot be empty";
+    private int findNextCommandUp(Map<String, Integer> c) {
+        assert c.size() > 0 : "ERROR: activeCommands cannot be empty";
 
-        int result = this.getCurrentFloor() + 1;
-        while (!s.contains(result) && result < this.getTopFloor() + 1) {
-            result++;
-        }
-        if (result == this.getTopFloor() + 1) {
-            while (!s.contains(result) && result > -1) {
-                result--;
-            }
-        }
-        return result;
-    }
+        int current = this.getCurrentFloor();
+        int result = current; //start searching from the current floor
+        boolean found = false;
 
-    /**
-     * Finds and returns the closest value in a Set below the value of
-     * {@code currentFloor} and above 1. If no such values exists, returns -1.
-     *
-     * @param s
-     *            the set of which to search
-     * @requires s /= empty_set
-     * @return the closest value below currentFloor in the set
-     */
-    private int findNextButtonDown(Set<Integer> s) {
-        assert s.size() > 0 : "ERROR: buttonsPressed cannot be empty";
-
-        int result = this.getCurrentFloor() - 1;
-        while (!s.contains(result) && result > -1) {
-            result--;
-        }
-        if (result == -1) {
-            while (!s.contains(result) && result < this.getTopFloor() + 1) {
+        //look at every floor between current and topFloor+1
+        while (!found && result < this.getTopFloor() + 1) {
+            String button = Integer.toString(result);
+            String requestUp = Integer.toString(result) + "UP";
+            //if activeCommands has a button for that floor or has an UP request
+            //for that floor, we found result
+            if (c.hasKey(button) || c.hasKey(requestUp)) {
+                found = true;
+            } else {
+                //otherwise, increment and keep looking
                 result++;
             }
         }
+
+        //if we didn't find anything in the first loop,
+        if (!found) {
+            result = current; //reset result back to current
+            //look at every floor between current and topFloor+1
+            while (!found && result < this.getTopFloor() + 1) {
+                String requestDown = Integer.toString(result) + "DOWN";
+                //this time look for a DOWN request
+                if (c.hasKey(requestDown)) {
+                    found = true;
+                } else {
+                    result++;
+                }
+            }
+        }
+
+        //if we still didn't find anything in the first two loops, call the down
+        //version of this method
+        if (!found) {
+            result = this.findNextCommandDown(c);
+        }
         return result;
     }
 
     /**
-     * Finds and returns the closest key in a Map above the value of
-     * {@code currentFloor} and less than {@code topFloor}. If no such values
-     * exists, returns {@code topFloor} + 1.
+     * Finds the next command in the direction DOWN.
      *
-     * @param m
-     *            the map of which to search
-     * @requires map /= empty_map
-     * @return the closest key value above currentFloor in the map
+     * @param c
+     *            the activeCommands for the elevator
+     * @return the next command in the direction DOWN
+     * @ensures findNextCommandDown = the closest button or DOWN request below
+     *          current floor. If none was found, findNextCommandDown = the
+     *          closest UP request below current. If still none was found,
+     *          findNextCommandDown = findNextCommandUp
      */
-    private int findNextRequestUp(Map<Integer, Set<Direction>> m) {
-        assert m.size() > 0 : "ERROR: requests cannot be empty";
+    private int findNextCommandDown(Map<String, Integer> c) {
+        assert c.size() > 0 : "ERROR: activeCommands cannot be empty";
 
-        int result = this.getCurrentFloor() + 1;
+        int current = this.getCurrentFloor();
+        int result = current; //start searching from the current floor
+        boolean found = false;
 
-        //while m doesn't have result OR m has result but not in the direction UP
-        while ((!m.hasKey(result) && result < this.getTopFloor() + 1)
-                || (m.hasKey(result)
-                        && !m.value(result).contains(Direction.UP))) {
-            result++;
-        }
-
-        //if no floors were found in the previous loop
-        if (result == this.getTopFloor() + 1) {
-            //and check if m has result (in either direction)
-            while (!m.hasKey(result) && result > -1) {
+        //look at every floor between current and 1 (counting down)
+        while (!found && result > 0) {
+            String button = Integer.toString(result);
+            String requestDown = Integer.toString(result) + "DOWN";
+            //if activeCommands has a button for that floor or has an DOWN request
+            //for that floor, we found result
+            if (c.hasKey(button) || c.hasKey(requestDown)) {
+                found = true;
+            } else {
+                //otherwise, decrement and keep looking
                 result--;
             }
         }
-        return result;
-    }
 
-    /**
-     * Finds and returns the closest key in a Map below the value of
-     * {@code currentFloor} and below 1. If no such values exists, returns -1.
-     *
-     * @param m
-     *            the map of which to search
-     * @requires map /= empty_map
-     * @return the closest key value below currentFloor in the map
-     */
-    private int findNextRequestDown(Map<Integer, Set<Direction>> m) {
-        assert m.size() > 0 : "ERROR: requests cannot be empty";
-
-        int result = this.getCurrentFloor() - 1;
-
-        //while m doesn't have result OR m has result but not in the direction DOWN
-        while ((!m.hasKey(result) && result > -1) || (m.hasKey(result)
-                && !m.value(result).contains(Direction.DOWN))) {
-            result--;
+        //if we didn't find anything in the first loop,
+        if (!found) {
+            result = current; //reset result back to current
+            //look at every floor between current and 1 again
+            while (!found && result > 0) {
+                String requestUp = Integer.toString(result) + "UP";
+                //this time look for a UP request
+                if (c.hasKey(requestUp)) {
+                    found = true;
+                } else {
+                    result--;
+                }
+            }
         }
 
-        //if no floors were found in the previous loop
-        if (result == -1) {
-            //and check if m has result (in either direction)
-            while (!m.hasKey(result) && result < this.getTopFloor() + 1) {
-                result++;
-            }
+        //if we still didn't find anything in the first two loops, call the up
+        //version of this method
+        if (!found) {
+            result = this.findNextCommandUp(c);
         }
         return result;
     }

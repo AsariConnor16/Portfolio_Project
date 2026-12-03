@@ -8,27 +8,23 @@ public interface Elevator extends ElevatorKernel {
      * Finds the next floor to which the elevator should travel next.
      *
      * @return the next floor to which to travel
-     * @ensures IF buttonsPressed is not empty OR requests is not empty,
-     *          findNextFloor = the closest floor from current in the direction
-     *          the elevator is currently travelling that exists in
-     *          buttonsPressed or requests. If no such value exists,
-     *          findNextFloor = the closest floor from current in the opposite
-     *          direction the elevator is currently travelling. ELSE
+     * @ensures IF activeCommands is not empty, findNextFloor = the closest
+     *          floor from current in the direction the elevator is currently
+     *          travelling that exists in activeCommands. If no such value
+     *          exists, findNextFloor = the closest floor from current in the
+     *          opposite direction the elevator is currently travelling. ELSE
      *          findNextFloor = currentFloor
      */
     int findNextFloor();
 
     /**
-     * Finds the next floor to which the elevator should travel next.
+     * Finds the next floor to which the elevator should travel next using
+     * Archer implementation.
      *
      * @return the next floor to which to travel
      * @ensures IF buttonsPressed is not empty OR requests is not empty,
-     *          findNextFloor = the closest floor from current in the direction
-     *          the elevator is currently travelling that exists in
-     *          buttonsPressed or requests. If no such value exists,
-     *          findNextFloor = the closest floor from current in the opposite
-     *          direction the elevator is currently travelling. ELSE
-     *          findNextFloor = 1
+     *          findNextFloorArcher = findNextFloor. ELSE findNextFloorArcher =
+     *          1
      */
     int findNextFloorArcher();
 

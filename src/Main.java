@@ -98,6 +98,7 @@ public class Main {
             if (e.getButtonsPressed().size() > 0
                     || e.getRequests().size() > 0) {
                 nextFloor = e.findNextFloor();
+                e.goToNextFloor(nextFloor);
                 out.println("Elevator will travel " + e.getDirection()
                         + " to floor " + nextFloor);
             } else {
@@ -108,7 +109,6 @@ public class Main {
             //move the elevator to previously evaluated nextFloor, then
             //print the new active buttons pressed and requests again
             //(they will have changed)
-            e.goToNextFloor(nextFloor);
             out.println("Elevator is now at floor " + e.getCurrentFloor());
             out.println("Active buttons: " + e.getButtonsPressed());
             out.println("Active requests: " + e.getRequests());

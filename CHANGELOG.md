@@ -6,7 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Calendar Versioning](https://calver.org/) of
 the following form: YYYY.0M.0D.
 
-## [2025.12.03]
+## [2026.12.03]
+- Replaced findNextButton and findNextRequest methods with findNextCommand methods
+
+## [2026.12.03]
 
 - Simplified findNextFloorArcher so it simply calls findNextFloor if there are
  any active buttons or requests

@@ -79,11 +79,13 @@ public class Elevator2 extends ElevatorSecondary {
      * Creator of initial representation.
      */
     private void createNewRep() {
+        final int ten = 10;
+
         this.currentFloor = 1;
         this.directionTravelling = Direction.UP;
         this.buttonsPressed = new Set1L<Integer>();
         this.requests = new Map1L<Integer, Set<Direction>>();
-        this.topFloor = 10;
+        this.topFloor = ten;
         this.floorsTravelled = 0;
         this.activeCommands = new Map1L<String, Integer>();
         this.responseTimes = new Sequence1L<Integer>();
