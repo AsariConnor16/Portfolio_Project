@@ -4,7 +4,6 @@ import components.simplewriter.SimpleWriter;
 import components.simplewriter.SimpleWriter1L;
 
 /**
- *
  * Models the behavior of an elevator.
  */
 public class Main {

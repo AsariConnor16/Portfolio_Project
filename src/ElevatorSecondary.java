@@ -163,7 +163,7 @@ public abstract class ElevatorSecondary implements Elevator {
         int result = current; //start searching from the current floor
         boolean found = false;
 
-        //look at every floor between current and topFloor+1
+        //look at every floor between current and topFloor+1 (counting up)
         while (!found && result < this.getTopFloor() + 1) {
             String button = Integer.toString(result);
             String requestUp = Integer.toString(result) + "UP";
@@ -265,6 +265,7 @@ public abstract class ElevatorSecondary implements Elevator {
             //if obj is null or obj isn't an instance of Elevator, result is false
             result = false;
         } else {
+            //if neither of the previous checks yieled or answer, compare object values
             //cast obj as an Elevator
             Elevator other = (Elevator) obj;
             //compare all the internal variables
@@ -281,7 +282,6 @@ public abstract class ElevatorSecondary implements Elevator {
                             && this.getResponseTimes()
                                     .equals(other.getResponseTimes()));
         }
-
         return result;
     }
 

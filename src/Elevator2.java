@@ -9,24 +9,38 @@ import components.set.Set1L;
  * @convention <pre>
  *   1 <= currentFloor <= topFloor
  *   && for all x: integer
- *        (x in this.buttonsPressed => (1 <= x <= topFloor))
+ *        (if x is in this.buttonsPressed, then (1 <= x <= topFloor))
  *   && for all y: integer
- *        (y in domain(this.requests) => (1 <= y <= topFloor
+ *        (if y is in domain(this.requests), then (1 <= y <= topFloor
  *          && this.requests.value(y) /= empty_set))
+ *   && for all c : String
+ *        (if c is in domain(this.activeCommands), then c is an integer where
+ *        (1 <= c <= topFloor) concatenated with "" or "DOWN" or "UP")
+ *  && this.floorsTravelled >= 0
+ *  && for all t : integer
+ *        (if t is in this.responseTimes, then (t >= 0))
  * </pre>
  *
  * @correspondence <pre>
-     *   currentFloor = this.currentFloor
-     *   && directionTravelling = this.directionTravelling
-     *   && buttonsPressed = this.buttonsPressed
-     *   && requests = this.requests
-     *   && topFloor = the highest floor that the elevator can reach
-     * [this.buttonsPressed is the mathematical set of all floor integers whose
-     *  corresponding buttons have been pressed on the interior of the elevator;
-     *  and this.requests is a map from floor integers (domain) to non-empty sets
-     *  of Directions (values), representing active outside calls where
-     *  passengers on a given floor are requesting travel.]
-     * </pre>
+ *   currentFloor = this.currentFloor
+ *   && directionTravelling = this.directionTravelling
+ *   && buttonsPressed = this.buttonsPressed
+ *   && requests = this.requests
+ *   && topFloor = the highest floor that the elevator can reach
+ * [this.buttonsPressed is the mathematical set of all floor integers whose
+ *  corresponding buttons have been pressed on the interior of the elevator;
+ *  and this.requests is a map from floor integers (domain) to non-empty sets
+ *  of Directions (values), representing active outside calls where
+ *  passengers on a given floor are requesting travel.] [floorsTravelled is
+ *  the non-decreasing int that represents the total number of floors the elevator
+ *  has travelled throughout its existence]. [activeCommands is the map of floor+type
+ *  buttons and requests (domain) and the value of floorsTravelled at the time
+ *  when the button or request was placed (values)]. [responseTimes is the Sequence
+ *  of responseTimes for each satisfied command. For each x in |responseTimes|,
+ *  responseTimes[x] =
+ *  (floorsTravelled when command x was satisfied - floorsTravelled
+ *  when command x was placed)].
+ * </pre>
  *
  * @author Connor Asari
  */
@@ -60,13 +74,13 @@ public class Elevator2 extends ElevatorSecondary {
     private int topFloor;
 
     /**
-     * The number of floors the elevator has travelled.
+     * The total number of floors the elevator has travelled.
      */
     private int floorsTravelled;
 
     /**
-     * Stores active commands (buttons or requests) paired with the time in
-     * which the command was placed.
+     * Stores active commands (buttons or requests) paired with the value of
+     * floorsTravelled when the command was placed.
      */
     private Map1L<String, Integer> activeCommands;
 
