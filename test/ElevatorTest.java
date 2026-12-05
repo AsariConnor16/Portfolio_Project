@@ -536,8 +536,9 @@ public abstract class ElevatorTest extends ElevatorKernelTest {
         int nextFloorAgain = x.findNextFloor();
         assertEquals(9, nextFloorAgain);
 
-        //expectedRequests = new Map1L();
         x.goToNextFloor(nextFloorAgain);
+        expectedRequests.remove(9);
+
         assertEquals(nextFloorAgain, x.getCurrentFloor());
         assertEquals(expectedButtons, x.getButtonsPressed());
         assertEquals(expectedRequests, x.getRequests());

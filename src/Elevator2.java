@@ -22,24 +22,24 @@ import components.set.Set1L;
  * </pre>
  *
  * @correspondence <pre>
- *   currentFloor = this.currentFloor
- *   && directionTravelling = this.directionTravelling
- *   && buttonsPressed = this.buttonsPressed
- *   && requests = this.requests
- *   && topFloor = the highest floor that the elevator can reach
- * [this.buttonsPressed is the mathematical set of all floor integers whose
- *  corresponding buttons have been pressed on the interior of the elevator;
- *  and this.requests is a map from floor integers (domain) to non-empty sets
- *  of Directions (values), representing active outside calls where
- *  passengers on a given floor are requesting travel.] [floorsTravelled is
- *  the non-decreasing int that represents the total number of floors the elevator
- *  has travelled throughout its existence]. [activeCommands is the map of floor+type
- *  buttons and requests (domain) and the value of floorsTravelled at the time
- *  when the button or request was placed (values)]. [responseTimes is the Sequence
- *  of responseTimes for each satisfied command. For each x in |responseTimes|,
- *  responseTimes[x] =
- *  (floorsTravelled when command x was satisfied - floorsTravelled
- *  when command x was placed)].
+ *  currentFloor = this.currentFloor
+ *  && directionTravelling = this.directionTravelling
+ *  && buttonsPressed = this.buttonsPressed
+ *  && requests = this.requests
+ *  && topFloor = this.topFloor
+ *  && floorsTravelled = this.floorsTravelled
+ *  && activeCommands = this.activeCommands
+ *  && responseTimes = this.responseTimes
+ *  [currentFloor is the floor the elevator is currently on; directionTravelling
+ *  is the direction in which the elevator is currently travelling; buttonsPressed
+ *  is the Set of buttons pressed inside the elevator; requests is the Map of
+ *  floors to which the elevator is requested to travel (domain) and Direction
+ *  in which the elevator is requested to travel after arriving (values); topFloor
+ *  is the maximum floor to which the elevator can travel; activeCommands is the map
+ *  of commands (buttons or requests) that are un-satisfied (domain) and the value
+ *  of floorsTravelled when the command was placed (values); responseTimes is the
+ *  Sequence of integers that represent the difference in floorsTravelled between
+ *  each command being placed and being satisfied.]
  * </pre>
  *
  * @author Connor Asari

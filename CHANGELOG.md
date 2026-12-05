@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Calendar Versioning](https://calver.org/) of
 the following form: YYYY.0M.0D.
 
+## [2026.12.05]
+
+- Finished writing test cases for ElevatorKernel
+- Edited correspondence to include descriptions of the meanings of each internal variable
+- Fixed a minor bug in findNextCommandUp and findNextCommandDown
+
+## [2026.12.04]
+
+- Edited convention and correspondence to include all new internal variables
+- Edited diagnostics to display response time diagnostics more understandably
+
 ## [2026.12.03]
 - Replaced findNextButton and findNextRequest methods with findNextCommand methods
 
@@ -17,10 +28,10 @@ the following form: YYYY.0M.0D.
 - Edited Diagnostics.java to report summary statistics on the elevator's effiency
 
 ## [2026.12.02]
- - Fixed bugs in findNextFloor, findNextRequestUp, findNextRequestDown
- - Changed findNextFloorArcher implementation to match that of findNextFloor
+- Fixed bugs in findNextFloor, findNextRequestUp, findNextRequestDown
+- Changed findNextFloorArcher implementation to match that of findNextFloor
   (other than the obvious difference)
- - Edited diagnostics file to improve readability for the user
+- Edited diagnostics file to improve readability for the user
 
 ## [2026.11.26]
 

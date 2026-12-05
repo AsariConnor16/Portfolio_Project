@@ -8,7 +8,8 @@ import components.set.Set;
  */
 public abstract class ElevatorSecondary implements Elevator {
     /**
-     * Finds the next floor to which the elevator should travel next.
+     * Finds the next floor to which the elevator should travel next using
+     * Statehouse implementation.
      *
      * @return the next floor to which to travel
      * @ensures IF activeCommands is not empty, findNextFloor = the closest
@@ -179,15 +180,15 @@ public abstract class ElevatorSecondary implements Elevator {
 
         //if we didn't find anything in the first loop,
         if (!found) {
-            result = current; //reset result back to current
+            result = this.getTopFloor() + 1; //reset result back to top floor
             //look at every floor between current and topFloor+1
-            while (!found && result < this.getTopFloor() + 1) {
+            while (!found && result != current) {
                 String requestDown = Integer.toString(result) + "DOWN";
                 //this time look for a DOWN request
                 if (c.hasKey(requestDown)) {
                     found = true;
                 } else {
-                    result++;
+                    result--;
                 }
             }
         }
@@ -234,15 +235,15 @@ public abstract class ElevatorSecondary implements Elevator {
 
         //if we didn't find anything in the first loop,
         if (!found) {
-            result = current; //reset result back to current
+            result = 1; //reset result back to 1
             //look at every floor between current and 1 again
-            while (!found && result > 0) {
+            while (!found && result != current) {
                 String requestUp = Integer.toString(result) + "UP";
                 //this time look for a UP request
                 if (c.hasKey(requestUp)) {
                     found = true;
                 } else {
-                    result--;
+                    result++;
                 }
             }
         }
@@ -265,7 +266,7 @@ public abstract class ElevatorSecondary implements Elevator {
             //if obj is null or obj isn't an instance of Elevator, result is false
             result = false;
         } else {
-            //if neither of the previous checks yieled or answer, compare object values
+            //if neither of the previous checks yieled an answer, compare object values
             //cast obj as an Elevator
             Elevator other = (Elevator) obj;
             //compare all the internal variables

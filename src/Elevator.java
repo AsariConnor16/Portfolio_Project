@@ -5,7 +5,8 @@
  */
 public interface Elevator extends ElevatorKernel {
     /**
-     * Finds the next floor to which the elevator should travel next.
+     * Finds the next floor to which the elevator should travel next using
+     * Statehouse implementation.
      *
      * @return the next floor to which to travel
      * @ensures IF activeCommands is not empty, findNextFloor = the closest

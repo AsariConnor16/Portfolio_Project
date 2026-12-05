@@ -16,17 +16,19 @@ public class Diagnostics {
         Sequence<Integer> e1RT = e1.getResponseTimes();
         Sequence<Integer> e2RT = e2.getResponseTimes();
 
-        out.println("---Response Time Diagnostics---");
-        out.println("      Avg        Variance");
-        out.println("e1:   " + findAverage(e1RT) + "          "
-                + findVariance(e1RT));
-        out.println("e2:   " + findAverage(e2RT) + "          "
-                + findVariance(e2RT));
+        String e1Avg = String.format("%.3f", findAverage(e1RT));
+        String e2Avg = String.format("%.3f", findAverage(e2RT));
+        String e1Var = String.format("%.3f", findVariance(e1RT));
+        String e2Var = String.format("%.3f", findVariance(e2RT));
 
-        out.println("---Floors Travelled Diagnostics---");
-        out.println("     Total Floors Travelled");
-        out.println("e1:           " + e1.getFloorsTravelled());
-        out.println("e2:           " + e2.getFloorsTravelled());
+        out.println("-----------Response Time Diagnostics-----------");
+        out.println("             Avg        Variance");
+        out.println("Statehouse: " + e1Avg + "         " + e1Var);
+        out.println("Archer:     " + e2Avg + "         " + e2Var);
+
+        out.println("-----------Floors Travelled Diagnostics-----------");
+        out.println("Statehouse:          " + e1.getFloorsTravelled());
+        out.println("Archer:              " + e2.getFloorsTravelled());
 
         out.close();
     }
