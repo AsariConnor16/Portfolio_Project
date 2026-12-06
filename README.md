@@ -16,7 +16,7 @@ a bit easier.
 
 ### Step 1: Create a Repo From This Template
 
-<!-- TODO: use GitHub to create a repo from this template -->
+Is anything that I write here going to show up? Where is this going??
 
 Assuming you're reading this README from GitHub, you can make use of this
 repo by clicking the `Use this template` button in the top-right corner of
