@@ -16,9 +16,9 @@ metrics in making that decision. Below are descriptions of the information the
 elevator stores throughout the course of its operation.
 
 - **Active commands** are defined as unsatisfied buttons pressed or requests.
-- A **button press** represents when a person standing inside the elevator presses a
+- **Button press** represents when a person standing inside the elevator presses a
 button on the button panel, thus telling the elevator to take them to that floor.
-- A **request** represents when a person standing outside the elevator presses an arrow
+- **Request** represents when a person standing outside the elevator presses an arrow
 (up or down), thus requesting that the elevator take them in that direction.
 - **Floors travelled** represents the total number of floors travelled of the elevator
 since the moment it was instantiated.
@@ -41,6 +41,7 @@ between these implementations is their behavior when there are no active command
 ### Statehouse Implementation
 **No active commands:**
 Stays on current floor.
+
 **Otherwise:**
 Finds the closest floor in the direction the elevator is currently travelling
 where there is a button press or request in the same direction. If no such floor
@@ -51,6 +52,7 @@ the direction of the elevator and restarts the above algorithm.
 ### Archer Implementation
 **No active commands:**
 Returns to floor 1.
+
 **Otherwise:**
 Behaves exactly the same as Statehouse implementation.
 
@@ -73,15 +75,15 @@ determined by what the input is, and what your definition of efficiency is.
 
 ## Use Cases
 
-### Main Method
-The main method, provided in the src folder, allows the user to interactively model
+### Main Program
+The main method, provided in the `src/` folder, allows the user to interactively model
 the behavior of an elevator using the Statehouse implementation. (code can also be
 easily modified to use the Archer implementation) The user can enter any number
 (greater than 1) for the number of floors, and can press any buttons and make any
 requests, then observe how the elevator responds to such inputs.
 
 ### Diagnostics
-The diagnostics file, also provided in the src folder, allows the user the compare
+The diagnostics file, also provided in the `src/` folder, allows the user the compare
 the behavior of two elevators, one using Statehouse implementation and the other
 using Archer. Just like the main method, the user can choose the number of floors
 and enter any combination of button presses and requests. Both elevators receive
