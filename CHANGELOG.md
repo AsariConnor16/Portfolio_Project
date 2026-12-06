@@ -8,6 +8,10 @@ the following form: YYYY.0M.0D.
 
 ## [2026.12.6]
 
+- Wrote README file in root directory of repository
+
+## [2026.12.6]
+
 - Answered reflection questions in component-finishing-touches file
 
 ## [Unreleased]
