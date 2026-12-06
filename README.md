@@ -30,7 +30,7 @@ Throughout operation, the elevator looks at its current state and evaluates the 
 floor to which it should travel, then it travels to that floor and removes any active
 commands that are now satisfied. That process is then repeated.
 
-# Finding Next Floor Algorithms
+# Find Next Floor Algorithms
 
 Briefly mentioned before, this component provides two different algorithms for
 evaluating the next floor to which the elevator should travel. Named after
@@ -65,19 +65,20 @@ and the next floor requested is NOT floor 1, then the Archer elevator wasted ene
 travelling to floor 1 when it didn't need to, and it might also have a slower
 response time than the Statehouse elevator depending on where the floor requested
 is.
+
 Often, the average response time of one elevator is better than the other, but has
-more variance (indicating inconsistency). Also, one elevator has more floors
-travelled than the other (indicating wasted energy). The 'more efficient' elevator
-is determined by what the input is, and what your definition of efficieny is.
+more variance (indicating inconsistency). Similarly, one elevator usually has more
+floors travelled (indicating wasted energy). The 'more efficient' elevator is
+determined by what the input is, and what your definition of efficieny is.
 
 # Use Cases
 
 ### Main Method
 The main method, provided in the src folder, allows the user to interactively model
-the behavior of an elevator using the Statehouse implementation. (Code can also be
-easily modified to model an elevator using the Archer implementation) The user can
-enter any number (greater than 1) for thhe number of floors, and can press any buttons
-and make any requests, then observe how the elevator responds to such inputs.
+the behavior of an elevator using the Statehouse implementation. (code can also be
+easily modified to use the Archer implementation) The user can enter any number
+(greater than 1) for the number of floors, and can press any buttons and make any
+requests, then observe how the elevator responds to such inputs.
 
 ### Diagnostics
 The diagnostics file, also provided in the src folder, allows the user the compare
