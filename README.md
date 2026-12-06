@@ -1,5 +1,29 @@
 # Portfolio Project
 
+# Summary
+
+This component models the behavior of an elevator by modeling the current floor,
+current direction (up or down), active commands, response times, and total floors
+travelled. Each elevator can be instatiated with a user-specified number of floors,
+and can travel to any integer floor between 1 and the top floor.
+
+- Active commands are defined as unsatisfied buttons pressed or requests.
+- A button press represents when a person standing inside the elevator presses a
+button on the button panel.
+- A request represents when a person standing outside the elevator presses an arrow
+(up or down), thus requesting that the elevator take them in that direction.
+- Floors travelled represents the total number of floors travelled of the elevator
+since the moment it was instantiated.
+- Response times represents the number of floors travelled between a command being
+made and being satisfied. A response time of 10 means that the elevator travelled
+10 floors in between a certain command being made and being satisfied.
+
+Throughout operation, the elevator looks at its current state and evaluates the next
+floor to which it should travel, then it travels to that floor and removes any active
+commands that are now satisfied. That process is then repeated.
+
+# Use Cases
+
 The purpose of this repo is to provide a framework for creating your own
 component in the software sequence discipline. If you were unsure whether
 or not to make your own, consider the following testimonial:
@@ -15,8 +39,6 @@ When starting your portfolio project, the following steps should make your life
 a bit easier.
 
 ### Step 1: Create a Repo From This Template
-
-Is anything that I write here going to show up? Where is this going??
 
 Assuming you're reading this README from GitHub, you can make use of this
 repo by clicking the `Use this template` button in the top-right corner of
