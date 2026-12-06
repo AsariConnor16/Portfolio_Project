@@ -30,32 +30,34 @@ Throughout operation, the elevator looks at its current state and evaluates the 
 floor to which it should travel, then it travels to that floor and removes any active
 commands that are now satisfied. That process is then repeated.
 
-# Separate Implementations
+# Finding Next Floor Algorithms
 
 Briefly mentioned before, this component provides two different algorithms for
 evaluating the next floor to which the elevator should travel. Named after
 buildings on Ohio State University's campus where the elevators actually behave
-these ways, the two implementations are Statehouse and Archer.
+these ways, the two implementations are Statehouse and Archer. The only difference
+between these implementations is their behavior when there are no active commands.
 
-## Statehouse Implementation
+### Statehouse Implementation
 #### If there are no active commands:
 Stays on current floor.
 #### Otherwise:
 Finds the closest floor in the direction the elevator is currently travelling
 where there is a button press or request in the same direction. If no such floor
-exists, find the farther floor in the direction currently travelling where there
+exists, find the farthest floor in the direction currently travelling where there
 is a request in the opposite direction. If again no such floor is found, reverses
 the direction of the elevator and restarts the above algorithm.
 
-## Archer Implementation
+### Archer Implementation
 #### If there are no active commands:
 Returns to floor 1.
 #### Otherwise:
 Behaves exactly the same as Statehouse implementation.
 
-The only difference between these implementations is their behavior when there
-are no active commands. I've noticed that most elevators behave the same way except
-for when this is the case. Some return to floor 1, and others stay put.
+
+I've noticed that most elevators behave almost exactly the same way except when
+there are no active commands. Some return to floor 1, and others stay put.
+
 So, which implementation is more efficient? The answer is that it depends.
 The Archer implementation is effectively guessing that the next place it should be
 is floor 1, which, in most buildings, is a reasonable guess. When that guess is
@@ -64,13 +66,29 @@ is already on floor 1 when floor 1 is requested, whereas the Statehouse elevator
 must travel there after the request is made. However, if that guess is incorrect
 and the next floor requested is NOT floor 1, then the Archer elevator wasted energy
 travelling to floor 1 when it didn't need to, and it might also have a slower
-response time than the Statehouse elevator.
+response time than the Statehouse elevator depending on the floor requested.
 
 # Use Cases
 
-Main Method
-The main method, provided in the src folder, allows a user to interactively model
-the behavior of an elevator using the Statehouse implementation.
+### Main Method
+The main method, provided in the src folder, allows thr user to interactively model
+the behavior of an elevator using the Statehouse implementation. Code can also be
+easily modified to model an elevator using the Archer implementation. The user can
+enter any number (greater than 1) of number of floors, and can press any buttons
+or make any requests, then observe how the elevator responds to such inputs.
+
+### Diagnostics
+The diagnostics file, also provided in the src folder, allows the user the compare
+the behavior of two elevators, one using Statehouse implementation and the other
+using Archer. Just like the main method, the user can choose the number of floors
+and enter any combination of button presses and requests. Both elevators receive
+the same inputs, and the user can observe how they behave. When the user chooses
+to end the program, the average and variance of the response times is computed
+and displayed to the user, as well as the total number of floors travelled. Clients
+can use this as a way to test different inputs and choose which elevator they prefer
+for their usage, based on the efficiency stats and their personal needs.
+
+
 
 The purpose of this repo is to provide a framework for creating your own
 component in the software sequence discipline. If you were unsure whether
