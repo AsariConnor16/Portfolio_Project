@@ -55,9 +55,6 @@ Returns to floor 1.
 Behaves exactly the same as Statehouse implementation.
 
 
-I've noticed that most elevators behave almost exactly the same way except when
-there are no active commands. Some return to floor 1, and others stay put.
-
 So, which implementation is more efficient? The answer is that it depends.
 The Archer implementation is effectively guessing that the next place it should be
 is floor 1, which, in most buildings, is a reasonable guess. When that guess is
@@ -66,16 +63,21 @@ is already on floor 1 when floor 1 is requested, whereas the Statehouse elevator
 must travel there after the request is made. However, if that guess is incorrect
 and the next floor requested is NOT floor 1, then the Archer elevator wasted energy
 travelling to floor 1 when it didn't need to, and it might also have a slower
-response time than the Statehouse elevator depending on the floor requested.
+response time than the Statehouse elevator depending on where the floor requested
+is.
+Often, the average response time of one elevator is better than the other, but has
+more variance (indicating inconsistency). Also, one elevator has more floors
+travelled than the other (indicating wasted energy). The 'more efficient' elevator
+is determined by what the input is, and what your definition of efficieny is.
 
 # Use Cases
 
 ### Main Method
-The main method, provided in the src folder, allows thr user to interactively model
-the behavior of an elevator using the Statehouse implementation. Code can also be
-easily modified to model an elevator using the Archer implementation. The user can
-enter any number (greater than 1) of number of floors, and can press any buttons
-or make any requests, then observe how the elevator responds to such inputs.
+The main method, provided in the src folder, allows the user to interactively model
+the behavior of an elevator using the Statehouse implementation. (Code can also be
+easily modified to model an elevator using the Archer implementation) The user can
+enter any number (greater than 1) for thhe number of floors, and can press any buttons
+and make any requests, then observe how the elevator responds to such inputs.
 
 ### Diagnostics
 The diagnostics file, also provided in the src folder, allows the user the compare
