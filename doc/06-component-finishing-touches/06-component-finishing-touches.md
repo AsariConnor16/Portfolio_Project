@@ -1,8 +1,8 @@
 # Portfolio Part 6: Finishing Touches
 
-- **Name**: <!-- TODO: fill with first and last name (e.g., Brutus Buckeye) and delete this comment -->
-- **Dot Number**: <!-- TODO: fill with OSU dot number (e.g., buckeye.17) and delete this comment -->
-- **Due Date**: <!-- TODO: fill out with due date and time (e.g., 10/17 @ 3:10 PM EST) and delete this comment -->
+- **Name**: Connor Asari
+- **Dot Number**: Asari.5
+- **Due Date**: 12/9/2026
 
 ## Assignment Overview
 
@@ -49,8 +49,6 @@ Many of these additional techniques are somewhat out of the scope of this
 course, but just knowing about them could set you up for long term success.
 
 ## Assignment Checklist
-
-<!-- TODO: browse the checklist then delete this comment -->
 
 To be sure you have completed everything on this assignment, we have littered
 this document with TODO comments. You can browse all of them in VSCode by
@@ -140,8 +138,6 @@ merges, you will need to pull the changes from main into your current branch
 to see them. If you don't like this workflow, you may try following the
 rebase strategies described [here](https://stackoverflow.com/questions/35790561/working-while-waiting-for-pending-pr)
 and [here](https://stackoverflow.com/questions/18021888/continue-working-on-a-git-branch-after-making-a-pull-request).
-
-<!-- TODO: make a new branch from main then delete this comment -->
 
 ## Assignment Tasks
 
@@ -307,18 +303,44 @@ Take some time to fill them out honestly.
 > complete the portfolio project, how much better (or worse) do you think you
 > understand software development and why?
 
-<!-- TODO: discuss -->
+I think I learned to think differently about software because I was developing
+something with real-world use in mind. In coursework, my approach was usually
+to design software so that it satisfies whatever pre-imposed instructions were
+given to me. In developing my elevator, I instead thought about real uses and
+decided for MYSELF what instructions/requirements I should aim to satisfy. Because
+of this, I think I have a better understanding of the client/implementer relationship.
+In class, the word 'client' is defined pretty loosely as just 'whoever wants to use
+your code'. With my elevator, I had a more concrete idea of who/what my client is,
+and I had to think about how I needed to develop my software so that my client's
+needs are met, both by the function of the elevator and my description of the
+component itself.
 
 > Also, did the portfolio project surface any gaps in your own knowledge of
 > software development. If so, what are those gaps and how did you address them?
 
-<!-- TODO: discuss -->
+Broadly speaking, I don't think I had any huge 'gaps' in my knowledge of software
+development. However, there were many aspects of software development that I
+understood conceptually, but didn't grasp fully because I never practiced them
+myself. I guess what I'm saying is that there some things that can only be fully
+understood by doing them, not just being lectured on them.
+For example, I understood the concept of layering implementations, but yet I still
+wrote the original implementation for my elevator in such a way that it was difficult
+to create my diagnostics use case. Perhaps there was no way to have the foresight
+to anticipate this, but nonetheless, I still hadn't considered catering my kernel
+and secondary implementations to make future layers easier to write. I learned that
+the hard way when I had to completely rewrite findNextFloor multiple times.
 
 > Finally, as a part of completing the portfolio project, to what extent has
 > your perspective of software development changed, if at all? In other words,
 > is software development something you still enjoy? If not, why not?
 
-<!-- TODO: discuss -->
+My perspective of the development process changed a little, but yes, I still enjoy
+it. I expected most of the work to be the coding, and writing descriptions
+like method contracts and convention/correspondence as a little bit of work
+alongside. However, I struggled with conveying my ideas through the descriptions
+more than I expected. In the end, my elevator is a simple enough component that
+I believe I was able to adequately explain how it works. I didn't expect that
+part to be as much of a challenge as it was.
 
 > One of the challenges of completing the portfolio project is picking up a lot
 > of skills on your own. Some of these skills are, of course, software skills.
@@ -326,29 +348,71 @@ Take some time to fill them out honestly.
 > this process. Therefore, the first question is what skills did you pick up
 > through this process?
 
-<!-- TODO: discuss -->
+I think a skill that I gained from designing my elevator is the ability to evaluate
+a software component in its entirety. Often in coursework, I'm asked to write
+individual methods without being asked to understand how everything around it is
+tied together. In the instances when I was asked to understand a software component
+fully, it was already written and funcitonal, all I had to do was understand it.
+For example, the SortingMachine project was a bit challenging because I had to
+understand how each internal variable behaved, what is represented, and how each
+one related to others. Understanding this was one thing, but being able to create
+something similar from scratch was much more challenging.
+This was reflected in the portfolio project, because in developing my elevator,
+writing the individual methods was the easy part. The difficult part was deciding
+what data my elevator should store, what data structures to use to store it, how
+the flow of the program should be designed.
+It took me a lot of trial and error to finally decide that I needed to store
+buttonsPressed and requests separately in the elevator. Then, when I began writing
+my 2nd use case (which compares performance of 2 different implementations), I tried
+modeling responseTimes as a Set, then tried as a Map, then finally landed on using
+a Sequence after uncovering various issues with the previous ones. Then, I realized
+that the way my elevator originally performed made it extremely difficult to gather
+response time data. The elevator originally found the farthest floor to which it
+needed to travel, then made intermediate stops along the way if necessary. The
+fact that intermediate stops may or may not be made caused difficulty in tracking
+response times, so I completely rewrote the implementation so that the elevator
+instead found the CLOSEST floor to which it needed to travel. After this change
+I was able to smoothly track response times.
 
 > The follow-up question is: could you rephrase these skills you picked up
 > as bullet points that you could put on a resume? Try it below.
 
-<!-- TODO: discuss -->
+- Learned how to design software using best practices
+- Learned how to determine the most efficient and effective possible design
+  for a software component
+- Learned how to adjust software designs so they meet the needs of the client
 
 > Next, how has working on this project affected your career trajectory?
 > In other words, do you now hate the topic you picked? Or, are you even more
 > interested in it? Both outcomes are valuable to your personal development.
 
-<!-- TODO: discuss -->
+I think working on this project validated my belief that I'm on the right
+career trajectory. I'm a data analytics major, so I enjoy both coding and using
+data to come to decisions. As expected, I really enjoyed developing software that
+I knew was applicable in the real world, but my favorite part of the project was
+creating the 2nd use case. The 2nd use case was when I added features to my
+elevator so it tracks response time data. Then, each time an elevator was modeled,
+I had access to summary statistics on how the elevator performed. I could use
+this data to compare different implementations of the elevator and make informed
+decisions on which implementations would be better in different settings. For
+example, depending on the input (button presses and requests), usually one of the
+elevator implementations had lower average response time and the other had lower
+variance, which means both elevators could be more useful than the other depending
+both on the input and what the client wants.
 
 > Finally, consider the skills you've picked up and your current career
 > trajectory. What are some things you could do to continue on your
 > career trajectory? Also, who are some mentors you could contact to help
 > you stay on your path?
 
-<!-- TODO: discuss -->
+I put a lot of consideration throughout this project into what makes an elevator
+work in the most efficient manner, and how I can gather and analyze data to
+evalute its performance and efficiency. This is good practice in pursuing data
+analytics. Currently, the only mentors I know of are my advisor and professors,
+including my software professors (Grifski and Zweben) as well as my stats
+professor.
 
 ### Changelog
-
-<!-- TODO: update CHANGELOG then delete this comment -->
 
 At the end of every assignment, you should update the
 [CHANGELOG.md](../../CHANGELOG.md) file found in the root of the project folder.
@@ -383,8 +447,6 @@ like to accomplish that, you will need to make GitHub releases after each pull
 request merge (or at least tag your commits). This is not required.
 
 ### Submission
-
-<!-- TODO: read the submission instructions then delete this comment -->
 
 Assuming that your project is in a GitHub repo somewhere and your changes are on
 a proof-of-concept branch, then what we'll want you to do is create a pull
@@ -435,7 +497,5 @@ PDF to read this rubric as a table).
 If you'd like to give feedback for this assignment (or any assignment, really),
 make use of [this survey][survey]. Your feedback helps make assignments
 better for future students.
-
-<!-- TODO: follow the link to share your feedback then delete this comment -->
 
 [survey]: https://forms.gle/dumXHo6A4Enucdkq9
